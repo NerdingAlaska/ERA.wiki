@@ -1,0 +1,7 @@
+# ERA CPU Overview
+
+ERA's CPU is comprised of a microcode ROM which stores the packed sets of microcode instructions for each assembly instruction. The microcode ROM has an available 65kB of space, and is packed efficiently by having a microcode base address mapping ROM which works with the FLAGS offset mapping system to generate the proper address in the microcode ROM. 
+
+The microcode ROM takes as inputs the contents of the instruction register, the contents of the active step counter, and the FLAGS register. The FLAGS register is fed into a filter which prepares the FLAGS signal to be summed with the instruction register input to input into the FLAGS offset mapping ROM. This is summed with the microcode base address mapping ROM's output. The microcode base address mapping ROM takes the instruction register contents as input. This summed signal of the instruction offset and any offset from a flag or flags is then summed with the step counter input to provide the address input to the microcode ROM.
+
+The microcode ROM outputs to four 32-bit control lines, meaning there are actually 4 ROMS which each map one 32-bit control line. The python program which parses the microcode and builds the assembly instructions outputs all of the necessary ROMs which the user must then manually load into the simulated CPU ROMs. The control lines and the symbols which map to them are described in the microcode.txt file.
