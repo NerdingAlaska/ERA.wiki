@@ -7,6 +7,9 @@
 # Planned working items
  - Make assembler to target LLVM IR at ERA 
  - Terminal support
+ - Bus control unit to support asynchronous data transfer
+ - MMU expansion to support asynchronous memory operations
+ - Disc I/O unit expansion to support asynchronous memory operations 
 
 # Future potential working items
  - VGA Support
