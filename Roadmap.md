@@ -1,5 +1,6 @@
 # Current working items
  - Finish adding minimum control lines 
+ - Atomic operation support
  - Rewrite assembly instructions
  - Build in logisim-evolution
  - Make and execute tests and test videos for physical components
