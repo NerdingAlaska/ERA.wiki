@@ -75,7 +75,7 @@ into memory.
 
 `parse_microcode()` examines *microcode.txt* and expects the following formatting:
 
-`CONTROL_LINE_NAME - CONTROL_LINE_NUMBER (int) [ - Description]
+`CONTROL_LINE_NAME - CONTROL_LINE_NUMBER (int) [ - Description]`
 
 As an example:
 
