@@ -1,25 +1,11 @@
-# era_assembler.py
-era_assembler.py executes the parsing of microcode and assembly instruction definitions, processing according to configuration flags and files, and outputs the necessary ROM files to be loaded into the CPU ROMs. 
+# *era_assembler.py*
+*era_assembler.py* executes the parsing of microcode and assembly instruction definitions, processing according to configuration flags and files, and outputs the necessary ROM files to be loaded into the CPU ROMs. 
 
 The program will seek out the arch folder which will be expected to contain the following files: microcode.txt, assembly.txt, and flags.txt
 
-microcode.txt will be expected to be formatted as such:
+The formatting of microcode.txt is given at parser.py 
 
-```#CL0
-MAR0I - 0 - Memory address register 0 input from data bus
-MAR0O - 1 - Memory address register 0 output to data bus
-.
-.
-.
-```
-
-Lines beginning with # are ignored and are used to denote which groups of control signals are grouped into control lines.
-The first string of characters is treated as the code for the control signal, followed by a dash and optional spaces. The integer defines which bit in the microcode ROM will be set high to enable this control signal. All other information on the line is ignored and used as a comment.
-Control signals can appear in any order and are grouped sequentially for the convenience of the programmer.
-Consideration has been given to which control signals have been allocated to which control lines in order to simplify wiring from the CPU to the other components. 
-
-
-*The following is the original documentation in the file for the first version. It will be edited and transferred above to describe the correct files and formatting the assembler expects. *
+*The following is the original documentation in the file for the first version. It will be edited and transferred above to describe the correct files and formatting the assembler expects.*
 
 assembly.txt will be expected to be formatted as such:
 ```
@@ -84,6 +70,22 @@ For the moment the compiler will not attempt to optimize any code, but simply tr
 The compiler will generate the compiledRAM file as well as the programManifest.txt so that the user can see how the compiler has mapped the programs
 into memory.
 
-# era_parser.py
-era_parser.py provides functions to parse the microcode and assembly instruction definitions from their respective files and into a form that can be used by the assembler.
+# *parser.py*
+*parser.py* provides functions to parse the microcode and assembly instruction definitions from their respective files and into a form that can be used by the assembler. 
+
+`parse_microcode()` examines *microcode.txt* and expects the following formatting:
+
+```#CL0
+MAR0I - 0 - Memory address register 0 input from data bus
+MAR0O - 1 - Memory address register 0 output to data bus
+.
+.
+.
+```
+
+Lines beginning with # are ignored and are used to denote which groups of control signals are grouped into control lines.
+The first string of characters is treated as the code for the control signal, followed by a dash and optional spaces. The integer defines which bit in the microcode ROM will be set high to enable this control signal. All other information on the line is ignored and used as a comment.
+Control signals can appear in any order and are grouped sequentially for the convenience of the programmer.
+Consideration has been given to which control signals have been allocated to which control lines in order to simplify wiring from the CPU to the other components. 
+
 
