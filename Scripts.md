@@ -75,9 +75,17 @@ into memory.
 
 `parse_microcode()` examines *microcode.txt* and expects the following formatting:
 
+`CONTROL_LINE_NAME - CONTROL_LINE_NUMBER (int) [ - Description]
+
+As an example:
+
 ```#CL0
 MAR0I - 0 - Memory address register 0 input from data bus
 MAR0O - 1 - Memory address register 0 output to data bus
+.
+.
+.
+#CL1
 .
 .
 .
