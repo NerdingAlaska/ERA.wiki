@@ -73,7 +73,7 @@ into memory.
 # *parser.py*
 *parser.py* provides functions to parse the microcode and assembly instruction definitions from their respective files and into a form that can be used by the assembler. 
 
-`parse_microcode()` examines *microcode.txt* and expects the following formatting:
+`parse_microcode()` examines [*microcode.txt*](https://github.com/NerdingAlaska/ERA/blob/main/arch/microcode.txt) and expects the following formatting:
 
 `CONTROL_LINE_NAME - CONTROL_LINE_NUMBER (int) [ - Description]`
 
