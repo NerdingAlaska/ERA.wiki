@@ -4,12 +4,14 @@ era_assembler.py executes the parsing of microcode and assembly instruction defi
 The program will seek out the arch folder which will be expected to contain the following files: microcode.txt, assembly.txt, and flags.txt
 
 microcode.txt will be expected to be formatted as such:
-#CL0
+
+```#CL0
 MAR0I - 0 - Memory address register 0 input from data bus
 MAR0O - 1 - Memory address register 0 output to data bus
 .
 .
 .
+```
 
 Lines beginning with # are ignored and are used to denote which groups of control signals are grouped into control lines.
 The first string of characters is treated as the code for the control signal, followed by a dash and optional spaces. The integer defines which bit in the microcode ROM will be set high to enable this control signal. All other information on the line is ignored and used as a comment.
