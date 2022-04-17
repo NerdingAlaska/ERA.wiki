@@ -19,9 +19,10 @@ Control signals can appear in any order and are grouped sequentially for the con
 Consideration has been given to which control signals have been allocated to which control lines in order to simplify wiring from the CPU to the other components. 
 
 
-The following is the original documentation in the file for the first version. It will be edited and transferred above to describe the correct files and formatting the assembler expects. 
+*The following is the original documentation in the file for the first version. It will be edited and transferred above to describe the correct files and formatting the assembler expects. *
 
 assembly.txt will be expected to be formatted as such:
+```
 LDA 00 RO,AI RAM out, A register in
 ADD 00 RO,BI RAM out, B register in
 ADD 00 EO,AI Sum out, A register in
@@ -29,6 +30,8 @@ LDB 00 RO,BI RAM out, B register in
 .
 .
 .
+```
+
 the first word is the symbol that represents this assembly code instruction. This will define what assembly code the compiler will
 recognize in the programs folder. The second entry is the flag indicators, which can be used to specify other operations for each 
 command depending on the values in the status register. At the moment there are two flags which are available, Carry and Zero, respectively
@@ -42,11 +45,14 @@ At the moment the compiler will not provide any cursory code for manipulating th
 details to the programmer.
 
 flags.txt will be expected to be formatted as such:
+```
 C 1 Carry flag
 Z 2 Zero flag
 .
 .
 .
+```
+
 the first word is the symbol that represents the flag code that will be matched in the assembly.txt file. The integer value is the place
 in the status register that the flag occupies. Comments can be added after a space and will be ignored by the compiler. 
 
@@ -64,11 +70,13 @@ program and generate the program manifest so that there is a map of available pr
 Additionally, the compiler will recognize comments and labels to make the process of defining jumping much simpler for the user. 
 
 Each program file will be expected to be formatted as such:
+```
 #Label1 Defining a label
 LDA P10000000 Loading register A from program RAM
 ADD P10000001 Adding to register A a value from program RAM
 WRI P10000000 Writing back to program RAM the new sum
 JMP #Label1 Jump back to the label we defined earlier
+```
 
 The compiler will take care of any necessary address substitutions for the labels, as well as any other translation that needs to occur. 
 For the moment the compiler will not attempt to optimize any code, but simply translate the assembly instructions into the correct codes for the RAM.
