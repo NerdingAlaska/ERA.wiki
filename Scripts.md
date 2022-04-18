@@ -7,41 +7,6 @@ The formatting of microcode.txt is given at parser.py
 
 *The following is the original documentation in the file for the first version. It will be edited and transferred above to describe the correct files and formatting the assembler expects.*
 
-assembly.txt will be expected to be formatted as such:
-```
-LDA 00 RO,AI RAM out, A register in
-ADD 00 RO,BI RAM out, B register in
-ADD 00 EO,AI Sum out, A register in
-LDB 00 RO,BI RAM out, B register in
-.
-.
-.
-```
-
-the first word is the symbol that represents this assembly code instruction. This will define what assembly code the compiler will
-recognize in the programs folder. The second entry is the flag indicators, which can be used to specify other operations for each 
-command depending on the values in the status register. At the moment there are two flags which are available, Carry and Zero, respectively
-therefore only two entries that need to be accounted for. If a command will be executed the same no matter what the flags say, an entry
-of 'NOFLAG' while if a command will be executed when the Carry and Zero flags are set the entry would read 'C,Z'
-The order of the flag codes is irrelevant, as the definition of their value comes from the flags.txt file in the sys folder, which
-the compiler will parse.
-The third entry is the group of microcode instructions for that step of the assembly instruction.
-Each instruction is separated by a comma, and there can be any number of valid microcode instructions per assembly instruction step.
-At the moment the compiler will not provide any cursory code for manipulating the step counter and program counter, leaving all of the
-details to the programmer.
-
-flags.txt will be expected to be formatted as such:
-```
-C 1 Carry flag
-Z 2 Zero flag
-.
-.
-.
-```
-
-the first word is the symbol that represents the flag code that will be matched in the assembly.txt file. The integer value is the place
-in the status register that the flag occupies. Comments can be added after a space and will be ignored by the compiler. 
-
 When the -a flag is set the compiler will first parse microcode.txt into a dictionary which it will use to generate the hex codes for each 
 assembly instruction step, outputting a new CPUROM to be uploaded into bb's CPU ROM. It will also generate a file that maps the assembly instructions
 to the binary codes that the compiler assigns. It assigns these simply by the order in which they are listed in assembly.txt. flags.txt will 
@@ -73,11 +38,12 @@ into memory.
 # *parser.py*
 *parser.py* provides functions to parse the microcode and assembly instruction definitions from their respective files and into a form that can be used by the assembler. 
 
+## `parse_microcode()`
 `parse_microcode()` examines [*microcode.txt*](https://github.com/NerdingAlaska/ERA/blob/main/arch/microcode.txt) and expects the following formatting:
 
 `CONTROL_LINE_NAME CONTROL_LINE_NUMBER (int) [Description]`
 
-As an example:
+For example:
 
 ```#CL0
 MAR0I 0 Memory address register 0 input from data bus
@@ -96,4 +62,40 @@ The first string of characters is treated as the code for the control signal, fo
 Control signals can appear in any order and are grouped sequentially for the convenience of the programmer.
 Consideration has been given to which control signals have been allocated to which control lines in order to simplify wiring from the CPU to the other components. 
 
+## `parse_flags()`
+`parse_flags()` examines [*flags.txt*](https://github.com/NerdingAlaska/ERA/blob/main/arch/flags.txt) and expects the following formatting:
 
+`FLAG_LETTER FLAG_BIT_NUM [Description]`
+
+For example:
+
+```
+C 1 Carry flag
+Z 2 Zero flag
+.
+.
+.
+```
+
+the first word is the symbol that represents the flag code that will be used in the assembly.txt file. The integer value is the bit
+in the status register that the flag occupies. Comments can be added after a space and will be ignored by the parser.
+
+## `parse_assembly()`
+`parse_assembly()` examines [*assembly.txt*](https://github.com/NerdingAlaska/ERA/blob/main/arch/assembly.txt) and expects the following formatting:
+
+```
+#OPCODE [FLAGS] [ARGUMENT_BYTE] [CUSTOM_AFFIX]
+[CUSTOM PREFIX IF CUSTOM_AFFIX SET]
+CLX, CLY
+CLZ, CLQ
+[CUSTOM SUFFIX IF CUSTOM_AFFIX SET]
+```
+
+For example:
+
+```
+#ADD 
+```
+
+Each opcode may have a different definition based on what flag configuration is represented by the FLAGS register. 
+Each opcode may have an argument byte which will be loaded into the argument register prior to execution of this instruction. 
