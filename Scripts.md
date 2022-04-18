@@ -1,5 +1,5 @@
-# *era_assembler.py*
-*era_assembler.py* executes the parsing of microcode and assembly instruction definitions, processing according to configuration flags and files, and outputs the necessary ROM files to be loaded into the CPU ROMs. 
+# *arch_assembler.py*
+*arch_assembler.py* executes the parsing of microcode and assembly instruction definitions, processing according to configuration flags and files, and outputs the necessary ROM files to be loaded into the CPU ROMs. 
 
 The program will seek out the arch folder which will be expected to contain the following files: microcode.txt, assembly.txt, and flags.txt
 
