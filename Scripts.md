@@ -3,16 +3,9 @@
 
 The program will seek out the arch folder which will be expected to contain the following files: microcode.txt, assembly.txt, and flags.txt
 
-The formatting of microcode.txt is given at parser.py 
+The formatting of [*microcode.txt*](https://github.com/NerdingAlaska/ERA/blob/main/arch/microcode.txt) is given at [`parse_microcode()`](https://github.com/NerdingAlaska/ERA/wiki/Scripts#parse_microcode) 
 
 *The following is the original documentation in the file for the first version. It will be edited and transferred above to describe the correct files and formatting the assembler expects.*
-
-When the -a flag is set the compiler will first parse microcode.txt into a dictionary which it will use to generate the hex codes for each 
-assembly instruction step, outputting a new CPUROM to be uploaded into bb's CPU ROM. It will also generate a file that maps the assembly instructions
-to the binary codes that the compiler assigns. It assigns these simply by the order in which they are listed in assembly.txt. flags.txt will 
-be parsed to ensure that the CPUROM will be created with the appropriate microcode for the appropriate flags.
-Whether or not the -a flag is set the program will now parse the assembly.txt file into a dictionary that will be used to translate the programs
-in the programs folder.
 
 The programs folder is expected to hold all of the user-defined programs that one wishes to include in bb's RAM. bb assembly code is defined in the 
 documentation, and each program file should be named in the convention programname.txt. 
